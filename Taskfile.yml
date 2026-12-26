@@ -6,6 +6,7 @@ tasks:
     desc: Check shell syntax and pipeline files
     cmds:
       - bash -n machinist/start.command
+      - sh tests/revise.sh
       - for script in machinist/factory/scripts/*.sh; do sh -n "$script" || exit 1; done
       - test -s machinist/factory/pipelines/default.yaml && test -s machinist/factory/pipelines/inspect.yaml
   install:

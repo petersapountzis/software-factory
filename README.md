@@ -12,15 +12,16 @@ flowchart LR
     B --> C[Implement]
     C --> R{Review}
     R -->|Accepted| P[Open PR]
-    R -->|Changes requested| F[Revise once]
+    R -->|Changes requested| F[Revise]
     F --> S{Fresh review}
     S -->|Accepted| P
-    S -->|Rejected| X[Stop]
+    S -->|Changes requested and attempts left| F
+    S -->|Rejected after third revision| X[Stop]
     P --> G[Risk assessment]
     G --> H[Human merge decision]
 ```
 
-Each job gets a separate checkout. A fresh Codex session reviews the diff and runs project checks. If the first review finds a problem, the author gets one revision. A second rejection stops publication. For a published change, a separate, lower-cost model assesses impact and reversibility. Auto-merge is off.
+Each job gets a separate checkout. A fresh Codex session reviews the diff and runs project checks. If the first review finds a problem, the author gets up to three revision attempts, each followed by a fresh review. If the third revision still fails review, publication stops. For a published change, a separate, lower-cost model assesses impact and reversibility. The example configuration disables auto-merge. Enable it locally with `github.auto_merge: true` to merge eligible changes after checks pass.
 
 ## Two ways to use it
 

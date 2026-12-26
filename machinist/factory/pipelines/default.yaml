@@ -1,4 +1,4 @@
-description: Implement, review, revise once if needed and publish accepted changes for human merge.
+description: Implement, review and revise up to three times before publishing accepted changes.
 timeout: 90m
 
 steps:
@@ -14,7 +14,7 @@ steps:
     run: review.sh
 
   - name: revise
-    timeout: 25m
+    timeout: 60m
     run: revise.sh
 
   - name: require-acceptance
