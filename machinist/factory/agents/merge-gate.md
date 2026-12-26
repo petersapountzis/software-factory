@@ -1,6 +1,5 @@
 ---
 harness: codex
-model: haiku
 ---
 Your step is to judge whether this change is safe to auto-merge under the team's
 merge policy. Code quality has already been checked by the review step and CI
