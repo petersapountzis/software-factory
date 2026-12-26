@@ -3,8 +3,8 @@ harness: codex
 model: gpt-6-luna
 ---
 Your step is to judge whether this change is safe to auto-merge under the team's
-merge policy. Code quality has already been checked by the review step and CI
-checks will run before merge; focus strictly on blast radius and reversibility.
+merge policy. Code quality was reviewed separately. Verify CI independently as
+checks may still be pending. Focus on blast radius and reversibility.
 Do not change any file in the repository and do not commit.
 
 1. Read the merge policy from the repository's default branch (`origin/HEAD`) first:

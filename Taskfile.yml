@@ -1,17 +1,30 @@
 version: '3'
 vars:
-  HOME_DIR: '{{.HOME}}/Library/Application Support/Machinist'
+  ROOT: '{{.FACTORY_HOME | default (printf "%s/Library/Application Support/Machinist" .HOME)}}'
 tasks:
-  deploy:
-    desc: Copy tracked configuration to the local installation and reload
+  check:
+    desc: Check shell syntax and pipeline files
     cmds:
-      - cp -R machinist/config.yaml machinist/runner.yaml machinist/start.command machinist/factory "{{.HOME_DIR}}/"
-      - cd "{{.HOME_DIR}}" && machinist reload
+      - bash -n machinist/start.command
+      - for script in machinist/factory/scripts/*.sh; do sh -n "$script" || exit 1; done
+      - test -s machinist/factory/pipelines/default.yaml && test -s machinist/factory/pipelines/inspect.yaml
+  install:
+    desc: Copy the factory and launcher without replacing local configuration
+    deps: [check]
+    preconditions:
+      - test -s "{{.ROOT}}/config.yaml" && test -s "{{.ROOT}}/runner.yaml"
+    cmds:
+      - cp -R machinist/factory machinist/start.command "{{.ROOT}}/"
+  deploy:
+    desc: Install the factory and reload the running server
+    deps: [install]
+    cmds:
+      - cd "{{.ROOT}}" && machinist reload
   up:
     desc: Start the local server and runner in the foreground
     cmds:
-      - '"{{.HOME_DIR}}/start.command"'
+      - '"{{.ROOT}}/start.command"'
   status:
-    desc: Check the local dashboard
+    desc: Check the dashboard on its default local port
     cmds:
       - curl -fsS -o /dev/null http://127.0.0.1:7331/

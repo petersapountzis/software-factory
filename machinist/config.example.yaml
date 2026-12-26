@@ -1,0 +1,21 @@
+server:
+  listen: 127.0.0.1:7331
+  database: .machinist/tickets.db
+  factory: factory
+  default_pipeline: inspect
+  run_timeout: 90m
+
+github:
+  handle: YOUR_LOGIN
+  repositories: [OWNER/REPO]
+  auto_merge: false
+  steward_retries: 0
+
+# Opt in only after reviewing existing labeled issues and runner access.
+# github_issues:
+#   label: machinist
+#   allowed_users: [YOUR_LOGIN]
+#   repositories: [OWNER/REPO]
+#   pipeline: default
+#   poll_seconds: 60
+#   max_jobs_per_hour: 3

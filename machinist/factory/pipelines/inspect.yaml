@@ -1,4 +1,4 @@
-description: Inspect Kinisi with Codex without publishing changes
+description: Inspect a repository with Codex without publishing changes
 timeout: 10m
 steps:
   - name: checkout

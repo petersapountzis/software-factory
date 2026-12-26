@@ -4,3 +4,8 @@
 *.pem
 .env*
 .DS_Store
+.env
+*.key
+machinist/config.yaml
+machinist/runner.yaml
+*.local.yaml
