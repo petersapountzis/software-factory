@@ -1,0 +1,12 @@
+description: Inspect Kinisi with Codex without publishing changes
+timeout: 10m
+steps:
+  - name: checkout
+    run: checkout.sh
+  - name: inspect
+    run: |
+      unset GH_TOKEN GITHUB_TOKEN
+      set -eu
+      test -s "$MACHINIST_DIR/prompt.md"
+      codex exec --sandbox read-only --ephemeral -o "$MACHINIST_DIR/result.md" - < "$MACHINIST_DIR/prompt.md"
+      cat "$MACHINIST_DIR/result.md"

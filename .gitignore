@@ -1,0 +1,6 @@
+.machinist/
+*.token
+*.db*
+*.pem
+.env*
+.DS_Store

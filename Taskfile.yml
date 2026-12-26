@@ -1,0 +1,17 @@
+version: '3'
+vars:
+  HOME_DIR: '{{.HOME}}/Library/Application Support/Machinist'
+tasks:
+  deploy:
+    desc: Copy tracked configuration to the local installation and reload
+    cmds:
+      - cp -R machinist/config.yaml machinist/runner.yaml machinist/start.command machinist/factory "{{.HOME_DIR}}/"
+      - cd "{{.HOME_DIR}}" && machinist reload
+  up:
+    desc: Start the local server and runner in the foreground
+    cmds:
+      - '"{{.HOME_DIR}}/start.command"'
+  status:
+    desc: Check the local dashboard
+    cmds:
+      - curl -fsS -o /dev/null http://127.0.0.1:7331/
