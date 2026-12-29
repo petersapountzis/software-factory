@@ -21,6 +21,8 @@ jobs:
       - name: Check shell syntax and YAML
         run: |
           bash -n machinist/start.command
+          bash tests/update.sh
           sh tests/revise.sh
+          sh tests/acceptance.sh
           for file in machinist/factory/scripts/*.sh; do sh -n "$file"; done
-          ruby -ryaml -e 'ARGV.each { |file| YAML.parse_file(file) }' Taskfile.yml machinist/*.yaml machinist/factory/pipelines/*.yaml
+          ruby -ryaml -e 'ARGV.each { |file| YAML.parse_file(file) }' Taskfile.yml machinist/*.yaml machinist/factory/factory.yaml

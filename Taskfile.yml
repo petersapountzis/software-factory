@@ -2,20 +2,34 @@ version: '3'
 vars:
   ROOT: '{{.FACTORY_HOME | default (printf "%s/Library/Application Support/Machinist" .HOME)}}'
 tasks:
+  update:
+    desc: Stage a stable Machinist upgrade for the next startup
+    env:
+      FACTORY_HOME: '{{.ROOT}}'
+      VERSION: '{{.VERSION | default ""}}'
+    cmds:
+      - bash machinist/update.sh stage
   check:
     desc: Check shell syntax and pipeline files
     cmds:
       - bash -n machinist/start.command
+      - bash tests/update.sh
+      - bash -n machinist/update.sh
       - sh tests/revise.sh
+      - sh tests/acceptance.sh
       - for script in machinist/factory/scripts/*.sh; do sh -n "$script" || exit 1; done
-      - test -s machinist/factory/pipelines/default.yaml && test -s machinist/factory/pipelines/inspect.yaml
+      - machinist factory validate machinist/factory
   install:
     desc: Copy the factory and launcher without replacing local configuration
     deps: [check]
     preconditions:
       - test -s "{{.ROOT}}/config.yaml" && test -s "{{.ROOT}}/runner.yaml"
     cmds:
-      - cp -R machinist/factory machinist/start.command "{{.ROOT}}/"
+      - |
+        if [ -d "{{.ROOT}}/factory/pipelines" ] && [ ! -f "{{.ROOT}}/factory/factory.yaml" ]; then
+          machinist factory migrate "{{.ROOT}}/factory" --apply
+        fi
+      - cp -R machinist/factory machinist/start.command machinist/update.sh "{{.ROOT}}/"
   deploy:
     desc: Install the factory and reload the running server
     deps: [install]

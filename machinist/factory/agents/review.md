@@ -1,8 +1,3 @@
----
-# A second model family catches more than the one that wrote the change.
-# If Codex is installed and signed in on your runners, set harness: codex.
-harness: codex
----
 Your step is to review the change on this branch, as a careful senior engineer
 would. Do not change any file in the repository and do not commit.
 
@@ -36,3 +31,9 @@ The verdict is `accepted` when you found nothing to block on,
 `revision_needed` when every finding is unambiguous, and
 `human_decision_needed` when any finding is ambiguous. Never report that a check
 passed unless you ran it and saw it pass.
+
+Report all blocking issues together on the first pass. Include a reproducer
+or concrete failing case and a way to verify each fix. On re-review, verify
+earlier findings against the new diff and check for regressions. Keep the
+same acceptance criteria. For an ambiguous decision, state the question
+and the consequences of the available options in the finding.

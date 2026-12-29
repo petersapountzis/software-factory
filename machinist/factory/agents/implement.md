@@ -1,8 +1,3 @@
----
-# The harness runs the agent: agy, claude, codex or pi. model is optional and
-# picks the harness's model, such as opus for claude.
-harness: codex
----
 Your step is the whole change. Do the work in the prompt, with tests that prove it.
 
 First decide whether the request is something you can do in this repository.
@@ -24,12 +19,18 @@ branch.
   configuration bumps that the existing tests cover.
 - Run the repository's own checks, as its README, CLAUDE.md, AGENTS.md,
   Makefile or CI workflow describe them: the tests, the linter and the type
-  checker. Fix what they find.
+  checker. Fix what they find. Start with checks that cover the change.
+  Run production builds when the task or repository requires them or the
+  change affects the build. For unrelated changes, skip optional builds.
+  After a timeout, diagnose the cause before repeating the same command.
 - Never say a check passed unless you ran it and saw it pass. If you could not
   run one, say so in assumptions.md.
 - Before finishing, review your own diff (`git diff "${MACHINIST_BASE_REF:-origin/HEAD}...HEAD"`) for
   bugs, edge cases, unintended edits, and missing tests, and fix anything you
   find.
+- Record verification commands, results and any untested paths in the
+  control directory's result.md. For UI changes, distinguish simulator,
+  physical device and build-only verification.
 - Commit as you go, with clear messages.
 
 Never push, open a pull request or merge. The next step does that.

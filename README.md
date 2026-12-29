@@ -2,7 +2,7 @@
 
 A local [Machinist](https://github.com/owainlewis/machinist) setup for taking a GitHub issue through implementation, review and a pull request with Codex. I use it for small changes with a clear test, like checking that a rescheduled workout survives a database restart.
 
-[Setup](machinist/README.md) · [Implementation pipeline](machinist/factory/pipelines/default.yaml) · [Review instructions](machinist/factory/agents/review.md) · [Security](SECURITY.md)
+[Setup](machinist/README.md) · [Implementation pipeline](machinist/factory/factory.yaml) · [Review instructions](machinist/factory/agents/review.md) · [Security](SECURITY.md)
 
 ## How a change moves through the factory
 
@@ -27,14 +27,14 @@ Each job gets a separate checkout. A fresh Codex session reviews the diff and ru
 
 | Entry point | Example | Result |
 | --- | --- | --- |
-| Dashboard · [inspect](machinist/factory/pipelines/inspect.yaml) | Which tests cover moving a workout between days? | A read-only Codex report in the dashboard |
-| GitHub Issues · [default](machinist/factory/pipelines/default.yaml) | Add a regression test for moving a workout across a month boundary. | A reviewed branch and PR if changes are needed and accepted |
+| Dashboard · [inspect](machinist/factory/factory.yaml) | Which tests cover moving a workout between days? | A read-only Codex report in the dashboard |
+| GitHub Issues · [default](machinist/factory/factory.yaml) | Add a regression test for moving a workout across a month boundary. | A reviewed branch and PR if changes are needed and accepted |
 
 The dashboard defaults to inspection. Issue polling is opt-in. Once enabled, applying the `machinist` label as an allowed GitHub user starts a job. No inbound webhook is required.
 
 ## Running locally
 
-The reference setup uses macOS, Machinist v0.6.0, GitHub CLI, Codex CLI and [Task](https://taskfile.dev/). Start with the [installation guide](machinist/README.md). The native runner shares your login, so use it only with trusted code and prompts.
+The reference setup uses macOS, Machinist v0.7.0, GitHub CLI, Codex CLI and [Task](https://taskfile.dev/). Start with the [installation guide](machinist/README.md). The native runner shares your login, so use it only with trusted code and prompts.
 
 | Command | Purpose |
 | --- | --- |

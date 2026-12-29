@@ -1,6 +1,3 @@
----
-harness: codex
----
 Your step is to open the pull request for the change. Edit this file,
 factory/agents/publish.md, to change how pull requests are written. The merge
 step after this one decides whether it merges, so do not merge here.
@@ -22,8 +19,8 @@ there is nothing to push, so never push here.
    - **Not checked:** anything you did not run or verify (or "None" if everything was checked), so nobody assumes it was tested.
    - **Review:** include this section only if `review.json` exists in the
      control directory; omit it completely otherwise. When present, state the
-     verdict and summary from `review.json`, and if `first-review.json` also
-     exists, list each of its findings and whether it was addressed.
+     verdict and summary from `review.json`, and summarize findings and fixes from every available
+     revision (first-review.json, second-review.json, third-review.json).
    - **Assumptions:** each line of assumptions.md, if there is one.
    - The issue or link from the prompt, if there is one.
    End the body there. Do not add a "Generated with" line, a Co-Authored-By

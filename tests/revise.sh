@@ -36,3 +36,7 @@ for ACCEPT_AT in 0 1 2 3 4; do
   test "$(grep -c revise "$MACHINIST_DIR/calls")" -eq "$count"
   test "$(grep -c review "$MACHINIST_DIR/calls")" -eq "$count"
 done
+echo human_decision_needed > "$MACHINIST_DIR/review.json"
+: > "$MACHINIST_DIR/calls"
+sh machinist/factory/scripts/revise.sh
+test ! -s "$MACHINIST_DIR/calls"
